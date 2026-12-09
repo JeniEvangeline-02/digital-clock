@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Clock — Real-Time Clock</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle ambient background accents -->
+  <div class="bg-glow bg-glow--emerald" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow--purple" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <section class="clock-card" aria-label="Digital Clock">
+      <!-- Header: Small title, subtitle, and 12H/24H format toggle -->
+      <header class="clock-header">
+        <div class="title-group">
+          <h1 class="clock-title">DIGITAL CLOCK</h1>
+          <p class="clock-subtitle">Real-Time Clock</p>
+        </div>
+
+        <div class="format-toggle" role="group" aria-label="Time format">
+          <button
+            type="button"
+            id="btn-12h"
+            class="toggle-btn is-active"
+            data-format="12"
+            aria-pressed="true"
+          >
+            12H
+          </button>
+          <button
+            type="button"
+            id="btn-24h"
+            class="toggle-btn"
+            data-format="24"
+            aria-pressed="false"
+          >
+            24H
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Time Display: HH:MM:SS + AM/PM -->
+      <div class="time-panel">
+        <time class="time-display" id="time-display" aria-live="off">
+          <span class="time-unit" id="hours">12</span>
+          <span class="time-colon" aria-hidden="true">:</span>
+          <span class="time-unit" id="minutes">00</span>
+          <span class="time-colon" aria-hidden="true">:</span>
+          <span class="time-unit time-unit--seconds" id="seconds">00</span>
+        </time>
+
+        <span class="period-badge" id="period" aria-label="AM or PM">AM</span>
+      </div>
+
+      <!-- Date, Day, and Timezone Footer -->
+      <footer class="clock-footer">
+        <div class="date-row">
+          <span class="day-text" id="day-name">Wednesday</span>
+          <span class="date-divider" aria-hidden="true">•</span>
+          <span class="date-text" id="full-date">December 9, 2026</span>
+        </div>
+
+        <div class="timezone-badge">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="timezone-label">India Standard Time (IST)</span>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
